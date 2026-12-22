@@ -6,10 +6,10 @@ repository = "https://github.com/lilBchii/tide"
 
 [dependencies]
 # GUI
-iced = { version = "0.14", features = ["tokio", "image", "svg", "advanced", "tiny-skia"] }
+iced = { version = "0.14.0", features = ["tokio", "image", "svg", "advanced", "tiny-skia"] }
 rfd = { version = "0.15.3", features = ["xdg-portal"] }
 iced_aw = { version = "0.13.0", features = ["menu", "selection_list"] }
-open = "5.3.2"
+iced_palace = "0.14.0"
 # CONFIG
 serde = { version = "1.0.219", features = ["derive"] }
 toml = "0.8.20"
@@ -19,8 +19,9 @@ typst = "0.14.2"
 typst-pdf = "0.14.2"
 typst-svg = "0.14.2"
 typst-ide = "0.14.2"
+# OTHER
 chrono = "0.4.40"
-iced_palace = "0.14.0"
+open = "5.3.2"
 
 [dev-dependencies]
 # ASYNC TESTS

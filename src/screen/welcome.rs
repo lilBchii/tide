@@ -1,11 +1,11 @@
 use super::component::toolbar::{self, open_url, welcome_toolbar};
-use crate::data::style::button::{files_button, toolbar_button};
 use crate::file_manager::file::{
     get_recent_paths, get_templates_path, load_file_dialog, ProjectCache,
 };
 use crate::file_manager::import::TEMPLATE;
 use crate::screen::component::modal;
 use crate::screen::component::modal::ProjectModal;
+use crate::ui::style::button::{files_button, toolbar_button};
 use iced::widget::{button, row, space, stack, svg, text};
 use iced::Length::Fill;
 use iced::{
@@ -25,7 +25,7 @@ const SPACING: f32 = 35.0;
 const TITLE_SPACING: f32 = 15.0;
 
 pub static LOGO: LazyLock<svg::Handle> = LazyLock::new(|| {
-    svg::Handle::from_memory(include_bytes!("../../assets/thierry_colored.svg"))
+    svg::Handle::from_memory(include_bytes!("../../assets/icons/thierry_colored.svg"))
 });
 
 /// Represents the main _Welcome page_ shown on Tide startup.

@@ -5,23 +5,19 @@ use super::component::{
     toolbar::{self, editing_toolbar, open_url},
 };
 
+use crate::file_manager::export::pdf::export_pdf;
+use crate::file_manager::export::ExportType;
+use crate::file_manager::file::delete_file_from_disk;
+use crate::file_manager::file::load_repo_dialog;
 use crate::file_manager::import::{UploadType, ALL_TYPES, TEMPLATE};
 use crate::screen::component::modal::{FileModal, ProjectModal};
 use crate::screen::component::pop_up::{PopUpElement, PopUpType};
-use crate::widgets::vsplit::Split;
+use crate::ui::config::appearance::{EditorConfig, HighlighterTheme};
+use crate::ui::style::button::cancel_button;
+use crate::ui::style::debug::debug_container_style;
+use crate::ui::widget::vsplit;
 use crate::world::TideWorld;
-use crate::{
-    data::config::appearance::EditorConfig, file_manager::file::load_repo_dialog,
-};
-use crate::{
-    data::config::appearance::HighlighterTheme, file_manager::export::pdf::export_pdf,
-};
-use crate::{data::style::button::cancel_button, file_manager::export::ExportType};
-use crate::{data::style::debug::debug_container_style, widgets::vsplit};
 use crate::{editor, file_manager::export::errors::ExportError};
-use crate::{
-    editor::autocomplete::autocomplete, file_manager::file::delete_file_from_disk,
-};
 use crate::{editor::bindings::bindings, file_manager::import::load::load_repo};
 use crate::{editor::buffer::Buffer, file_manager::import::load::load_file};
 use crate::{
@@ -42,7 +38,7 @@ use crate::{
 use iced::{
     advanced::svg::Handle,
     widget::{
-        button, column, container, row, space, stack, svg, text, center,
+        button, center, column, container, row, space, stack, svg, text,
         text_editor::{self, Action, Binding, Edit, Motion},
         Column, Scrollable, TextEditor,
     },
@@ -294,7 +290,7 @@ impl Editing {
             edit_col = edit_col.push(view_errors(debug));
         } //debug
 
-        let mut main_screen = Split::new(
+        let mut main_screen = vsplit::Split::new(
             file_tree,
             edit_col,
             self.split_at.0.max(200.0),
@@ -311,7 +307,7 @@ impl Editing {
                 Scrollable::new(Column::with_children(svg_pages).spacing(15).padding(15))
                     .width(Length::Fill)
                     .height(Length::Fill);
-            main_screen = Split::new(
+            main_screen = vsplit::Split::new(
                 main_screen,
                 preview,
                 self.split_at.1,
@@ -337,13 +333,13 @@ impl Editing {
         let screen = column![tool_bar, main_screen, status_bar];
 
         if let Some(completions) = &self.autocompletion_ctx.completions {
-            let selection = center(
-                SelectionList::new(
-                    completions,
-                    Message::ApplyAutocomplete,
+            let selection = Scrollable::new(
+                center(
+                    SelectionList::new(completions, Message::ApplyAutocomplete)
+                        .width(Length::Shrink)
+                        .height(Length::Fixed(100.0)),
                 )
-                .width(Length::Shrink)
-                .height(Length::Fixed(100.0)),
+                .height(300),
             );
             return stack![screen, selection].into();
         } //autocomplete
@@ -443,33 +439,33 @@ impl Editing {
                 Task::none()
             }
             Message::Autocomplete => {
-                if let Some(current_file_id) = self.current_file_id() {
-                    self.update_source(current_file_id, self.current_buffer().clone());
-                    let cursor_position = self.current_buffer().content.cursor().position;
-                    if let Ok(source) = self.typst.source(self.current_file_id().unwrap())
-                    {
-                        let index = source.lines().line_column_to_byte(
-                            cursor_position.line,
-                            cursor_position.column,
-                        );
-                        println!("{:?}", self.typst);
-                        println!(
-                            "line: {} / shift: {} | index: {:?}",
-                            cursor_position.line, cursor_position.column, index
-                        );
-                        if let Some(cursor_index) = index {
-                            let Some((pos, completions)) =
-                                autocomplete(&self.typst, &source, cursor_index)
-                            else {
-                                return Task::none();
-                            };
-                            self.autocompletion_ctx.cursor = cursor_index;
-                            return Task::done(Message::ShowAutocomplete(
-                                pos, completions,
-                            ));
-                        }
-                    }
-                }
+                // if let Some(current_file_id) = self.current_file_id() {
+                //     self.update_source(current_file_id, self.current_buffer().clone());
+                //     let cursor_position = self.current_buffer().content.cursor().position;
+                //     if let Ok(source) = self.typst.source(self.current_file_id().unwrap())
+                //     {
+                //         let index = source.lines().line_column_to_byte(
+                //             cursor_position.line,
+                //             cursor_position.column,
+                //         );
+                //         println!("{:?}", self.typst);
+                //         println!(
+                //             "line: {} / shift: {} | index: {:?}",
+                //             cursor_position.line, cursor_position.column, index
+                //         );
+                //         if let Some(cursor_index) = index {
+                //             let Some((pos, completions)) =
+                //                 autocomplete(&self.typst, &source, cursor_index)
+                //             else {
+                //                 return Task::none();
+                //             };
+                //             self.autocompletion_ctx.cursor = cursor_index;
+                //             return Task::done(Message::ShowAutocomplete(
+                //                 pos, completions,
+                //             ));
+                //         }
+                //     }
+                // }
                 Task::none()
             }
             Message::ResizeTree(split_at) => {
@@ -892,8 +888,8 @@ impl Editing {
                     file_tree::Message::Dismiss => {
                         self.file_tree.expanded_path = None;
                     }
-                    file_tree::Message::AddFile(path) => {
-                        println!("{:?}", path);
+                    file_tree::Message::AddFile(_path) => {
+                        self.file_modal.show();
                     }
                     _ => {}
                 }

@@ -1,9 +1,7 @@
 use std::ops::Range;
 
-use crate::{
-    data::config::appearance::HighlighterTheme,
-    font::{FONT_BOLD, FONT_ITALIC, FONT_SEMI_BOLD},
-};
+use crate::font::{FONT_BOLD, FONT_ITALIC, FONT_SEMI_BOLD};
+use crate::ui::config::appearance::HighlighterTheme;
 use iced::advanced::text::highlighter::{self, Format};
 use iced::{Color, Font};
 

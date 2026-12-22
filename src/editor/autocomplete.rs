@@ -29,7 +29,6 @@ pub fn autocomplete(
             (
                 pos,
                 completions.into_iter().filter(|c| c.label.starts_with(start)).collect()
-                //complete_word(start, &completions)
             )
         );
     }

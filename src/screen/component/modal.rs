@@ -1,8 +1,8 @@
-use crate::data::style::button::{cancel_button, toolbar_button, validate_button};
-use crate::data::style::modal;
-use crate::data::style::modal::modal_text_style;
 use crate::screen::component::toolbar;
 use crate::screen::editing;
+use crate::ui::style::button::{cancel_button, toolbar_button, validate_button};
+use crate::ui::style::modal;
+use crate::ui::style::modal::modal_text_style;
 use iced::advanced::text::Shaping;
 use iced::widget::{button, center, column, row, space, text, text_input};
 use iced::widget::{container, opaque};

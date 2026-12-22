@@ -5,8 +5,8 @@ use iced::widget::{button, center, container, opaque, row, space, text, Column, 
 use iced::{Element, Font, Length};
 use typst::syntax::FileId;
 
-use crate::data::style::button::{cancel_button, validate_button};
-use crate::data::style::pop_up::{confirm, darker_bg, error, title_text, warning};
+use crate::ui::style::button::{cancel_button, validate_button};
+use crate::ui::style::pop_up::{confirm, darker_bg, error, title_text, warning};
 
 /// Represents a pop-up dialog that can display a warning, error, or confirmation message to the user.
 #[derive(Clone, Debug, PartialEq, Eq)]

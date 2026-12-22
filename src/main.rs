@@ -8,24 +8,21 @@ use font::{
 use iced::Font;
 use iced::{widget::container, Element, Settings, Task, Theme};
 
-mod data;
 mod editor;
 mod file_manager;
 mod font;
 mod icon;
 mod screen;
-mod widgets;
+mod ui;
 mod world;
 
 use crate::file_manager::file::{get_config_path, load_repo_dialog};
 use crate::screen::component::toolbar;
 use crate::screen::welcome::Welcome;
-use data::config::appearance::{Config, GeneralConfig};
-use screen::{
-    editing::{self, Editing},
-    welcome::{self},
-    Screen,
-};
+use screen::editing::{self, Editing};
+use screen::welcome;
+use screen::Screen;
+use ui::config::appearance::{Config, GeneralConfig};
 
 /// Entry point of the Tide application.
 ///

@@ -1,26 +1,19 @@
-use std::{
-    fs::read_dir,
-    path::{Path, PathBuf},
-};
+use std::fs::read_dir;
+use std::path::{Path, PathBuf};
 
-use crate::{
-    data::style::{
-        button::{drop_down_menu_button, simple_button},
-        file_tree::{
-            direntry_button, direntry_selected_button, drop_down_bg, main_style,
-        },
-        tooltip::tooltip_box,
-    },
-    icon,
-    widgets::menu::menu,
+use crate::icon;
+use crate::ui::style::button::{drop_down_menu_button, simple_button};
+use crate::ui::style::file_tree::{
+    direntry_button, direntry_selected_button, drop_down_bg, main_style,
 };
-use iced::{
-    widget::{
-        button, column, container, hover, row, scrollable, space, text, text::Wrapping,
-        tooltip, Text,
-    },
-    Alignment, Element, Length,
+use crate::ui::style::tooltip::tooltip_box;
+use crate::ui::widget::menu::menu;
+
+use iced::widget::{
+    button, column, container, hover, row, scrollable, space, text, text::Wrapping,
+    tooltip, Text,
 };
+use iced::{Alignment, Element, Length};
 
 //use iced_aw::{drop_down, DropDown};
 use iced_palace::widget::ellipsized_text;
